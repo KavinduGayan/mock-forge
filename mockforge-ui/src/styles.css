@@ -1,0 +1,170 @@
+/* Global light theme with purple accent */
+
+:root {
+	--mf-bg: #f5f5fb;
+	--mf-bg-elevated: #ffffff;
+	--mf-surface: #ffffff;
+	--mf-border: #ded9f4;
+	--mf-accent: #7c4dff;
+	--mf-accent-strong: #6200ea;
+	--mf-text: #1f1b2e;
+	--mf-text-muted: #6b647f;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+		Roboto, sans-serif;
+	background: radial-gradient(circle at top, #f0ecff 0, #f5f5fb 45%, #ece7ff 100%);
+	color: var(--mf-text);
+}
+
+app-root {
+	min-height: 100vh;
+	display: block;
+}
+
+.mf-page {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 24px 16px 40px;
+}
+
+.mf-card {
+	background: var(--mf-bg-elevated);
+	border-radius: 16px;
+	border: 1px solid var(--mf-border);
+	box-shadow: 0 10px 30px rgba(15, 10, 50, 0.08);
+	padding: 20px 22px;
+}
+
+.mf-title-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 18px;
+}
+
+.mf-title {
+	font-size: 1.6rem;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	color: var(--mf-text);
+}
+
+.mf-subtitle {
+	font-size: 0.9rem;
+	color: var(--mf-text-muted);
+}
+
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-raised-button.mat-primary {
+	--mdc-filled-button-container-color: var(--mf-accent-strong);
+}
+
+.mat-mdc-outlined-button.mat-primary {
+	--mdc-outlined-button-outline-color: var(--mf-accent);
+	--mdc-outlined-button-label-text-color: var(--mf-accent);
+}
+
+.mat-mdc-form-field-focus-overlay {
+	background: rgba(124, 77, 255, 0.06);
+}
+
+.mat-mdc-text-field-wrapper {
+	--mdc-outlined-text-field-outline-color: var(--mf-border);
+}
+
+.mat-mdc-table {
+	background: transparent;
+	color: var(--mf-text);
+}
+
+.mat-mdc-header-row,
+.mat-mdc-row {
+	background: transparent;
+}
+
+.mat-mdc-header-cell {
+	color: var(--mf-text-muted);
+}
+
+.mat-mdc-row:hover {
+	background: rgba(124, 77, 255, 0.04);
+}
+
+.mf-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	border: 1px solid rgba(124, 77, 255, 0.45);
+	background: rgba(124, 77, 255, 0.08);
+}
+
+.mf-chip--method-get {
+	border-color: #00b894;
+	color: #00695c;
+}
+
+.mf-chip--method-post {
+	border-color: #ffb74d;
+	color: #e65100;
+}
+
+.mf-chip--method-delete {
+	border-color: #ef5350;
+	color: #b71c1c;
+}
+
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-icon-button {
+	color: #ffffff;
+}
+
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary {
+	background-color: var(--mf-accent-strong);
+}
+
+.mat-mdc-icon-button .mat-mdc-button-touch-target,
+.mat-mdc-icon-button .mat-mdc-button-ripple,
+.mat-mdc-icon-button .mat-icon {
+	color: #5f5f5f;
+}
+
+/* Action buttons spacing and icon sizing */
+.mat-mdc-icon-button {
+	width: 40px;
+	height: 40px;
+	padding: 8px;
+}
+
+.mat-mdc-icon-button .mat-icon {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+/* Table cell styling for better visibility */
+.mat-mdc-cell,
+.mat-mdc-header-cell {
+	padding: 12px 16px;
+}
+
+.empty-state {
+	color: var(--mf-text-muted);
+	text-align: center;
+	padding: 24px;
+}

@@ -1,0 +1,126 @@
+<div class="mf-page">
+  <div class="mf-card">
+    <div class="mf-title-row">
+      <div>
+        <div class="mf-title">
+          {{ isEdit ? 'Edit Endpoint' : 'New Endpoint' }}
+        </div>
+        <div class="mf-subtitle">
+          Define request matching and the mock response to return.
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      
+      <!-- Basic Info Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <mat-icon class="section-icon">label</mat-icon>
+          <h3 class="section-title">Basic Information</h3>
+        </div>
+        
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" placeholder="My Mock Endpoint" />
+          <mat-hint>A descriptive name for this endpoint</mat-hint>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="narrow-field">
+            <mat-label>Priority</mat-label>
+            <input matInput type="number" formControlName="priority" placeholder="0" />
+            <mat-hint>Higher priority endpoints match first</mat-hint>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="narrow-field">
+            <mat-label>Delay (ms)</mat-label>
+            <input matInput type="number" formControlName="delayMs" placeholder="0" />
+            <mat-hint>Response delay in milliseconds</mat-hint>
+          </mat-form-field>
+
+          <div class="checkbox-field">
+            <mat-checkbox formControlName="isActive">Active</mat-checkbox>
+            <span class="checkbox-hint">Enable/disable this endpoint</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Request Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <mat-icon class="section-icon">input</mat-icon>
+          <h3 class="section-title">Request Matching</h3>
+        </div>
+        
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="method-field">
+            <mat-label>HTTP Method</mat-label>
+            <mat-select formControlName="method">
+              <mat-option *ngFor="let m of httpMethods" [value]="m">
+                <span class="method-option" [ngClass]="'method-' + m.toLowerCase()">{{ m }}</span>
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="path-field">
+            <mat-label>Path</mat-label>
+            <input matInput formControlName="path" placeholder="/api/example" />
+            <mat-hint>e.g., /api/users or /products/:id</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Query Parameters (optional)</mat-label>
+          <input matInput formControlName="query" placeholder="foo=bar&baz=1" />
+          <mat-hint>URL query string to match</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Request Body (optional)</mat-label>
+          <textarea matInput formControlName="requestBody" rows="5" placeholder='{"key": "value"}'></textarea>
+          <mat-hint>JSON or text body to match</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <!-- Response Section -->
+      <div class="form-section">
+        <div class="section-header">
+          <mat-icon class="section-icon">output</mat-icon>
+          <h3 class="section-title">Mock Response</h3>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="status-field">
+            <mat-label>Status Code</mat-label>
+            <input matInput type="number" formControlName="statusCode" placeholder="200" />
+            <mat-hint>HTTP response code</mat-hint>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="headers-field">
+            <mat-label>Response Headers (optional)</mat-label>
+            <textarea matInput formControlName="responseHeaders" rows="3" placeholder='{"Content-Type": "application/json"}'></textarea>
+            <mat-hint>JSON object with headers</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Response Body</mat-label>
+          <textarea matInput formControlName="responseBody" rows="8" placeholder='{"message": "Success"}'></textarea>
+          <mat-hint>Body content to return</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="saving || form.invalid">
+          <mat-icon>{{ isEdit ? 'save' : 'add' }}</mat-icon>
+          {{ isEdit ? 'Save Changes' : 'Create Endpoint' }}
+        </button>
+        <button mat-stroked-button type="button" (click)="cancel()">
+          <mat-icon>cancel</mat-icon>
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

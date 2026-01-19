@@ -1,0 +1,129 @@
+.form-section {
+  margin-bottom: 32px;
+  padding: 20px;
+  background: rgba(124, 77, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(124, 77, 255, 0.08);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(124, 77, 255, 0.15);
+}
+
+.section-icon {
+  color: var(--mf-accent-strong);
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--mf-accent-strong);
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.method-field {
+  flex: 0 0 180px;
+}
+
+.narrow-field {
+  flex: 0 0 150px;
+}
+
+.checkbox-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.checkbox-hint {
+  font-size: 0.75rem;
+  color: var(--mf-text-muted);
+  margin-left: 32px;
+}
+
+.status-field {
+  flex: 0 0 180px;
+}
+
+.path-field {
+  flex: 1;
+}
+
+.headers-field {
+  flex: 1;
+}
+
+.full-width {
+  width: 100%;
+}
+
+mat-form-field {
+  margin-bottom: 8px;
+}
+
+.method-option {
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.method-get {
+  color: #00695c;
+  background: rgba(0, 184, 148, 0.1);
+}
+
+.method-post {
+  color: #e65100;
+  background: rgba(255, 183, 77, 0.1);
+}
+
+.method-put {
+  color: #1565c0;
+  background: rgba(33, 150, 243, 0.1);
+}
+
+.method-delete {
+  color: #b71c1c;
+  background: rgba(239, 83, 80, 0.1);
+}
+
+.method-patch {
+  color: #6a1b9a;
+  background: rgba(156, 39, 176, 0.1);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--mf-border);
+}
+
+.actions button {
+  min-width: 140px;
+  gap: 6px;
+}
+
+.actions mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
